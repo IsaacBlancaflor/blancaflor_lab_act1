@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'action_button.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatelessWidget {
+class PostCard extends StatelessWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -17,7 +17,7 @@ class NewsFeedCard extends StatelessWidget {
   /// Optional avatar image (asset path or URL). Falls back to a person icon.
   final String? avatarPath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -39,11 +39,21 @@ class NewsFeedCard extends StatelessWidget {
     return CircleAvatar(
       radius: radius,
       backgroundColor: Colors.grey[300],
-      backgroundImage: provider,
-      onBackgroundImageError: provider == null ? null : (_, _) {},
       child: provider == null
           ? Icon(Icons.person, color: Colors.black54, size: radius * 1.2)
-          : null,
+          : ClipOval(
+              child: Image(
+                image: provider,
+                width: radius * 2,
+                height: radius * 2,
+                fit: BoxFit.cover,
+                errorBuilder: (_, _, _) => Icon(
+                  Icons.person,
+                  color: Colors.black54,
+                  size: radius * 1.2,
+                ),
+              ),
+            ),
     );
   }
 
@@ -137,7 +147,10 @@ class NewsFeedCard extends StatelessWidget {
             SizedBox(height: ScreenUtil().setHeight(5)),
 
             // Dynamic image: only rendered when hasImage is true
-            if (hasImage) _postImage() else SizedBox(height: ScreenUtil().setHeight(1)),
+            if (hasImage)
+              _postImage()
+            else
+              SizedBox(height: ScreenUtil().setHeight(1)),
 
             // Actions (Enhancement 3: widget-based buttons)
             Row(
@@ -169,8 +182,9 @@ class NewsFeedCard extends StatelessWidget {
                     height: ScreenUtil().setHeight(25),
                     decoration: BoxDecoration(
                       color: Colors.grey[200],
-                      borderRadius:
-                          BorderRadius.all(Radius.circular(ScreenUtil().setSp(10))),
+                      borderRadius: BorderRadius.all(
+                        Radius.circular(ScreenUtil().setSp(10)),
+                      ),
                     ),
                     child: CustomText(
                       text: 'Write a comment...',

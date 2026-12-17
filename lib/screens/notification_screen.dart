@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../constants.dart';
-import '../widgets/notification.dart';
+import '../widgets/custom_info.dart';
 
 class NotificationData {
   const NotificationData({
@@ -91,11 +91,14 @@ class NotificationScreen extends StatelessWidget {
                 itemCount: provider.items.length,
                 itemBuilder: (context, index) {
                   final item = provider.items[index];
-                  return NotificationItem(
+                  return CustomInfo(
                     name: item.name,
                     post: item.post,
                     description: item.description,
                     time: item.time,
+                    avatarPath: index.isEven
+                        ? 'assets/images/avatar1.png'
+                        : 'assets/images/avatar2.png',
                     isRead: provider.isRead(index),
                     onTap: () => provider.markRead(index),
                   );

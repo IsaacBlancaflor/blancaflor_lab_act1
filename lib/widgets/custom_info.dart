@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 
-class NotificationItem extends StatelessWidget {
-  const NotificationItem({
+class CustomInfo extends StatelessWidget {
+  const CustomInfo({
     super.key,
     required this.name,
     required this.post,
     required this.description,
     required this.time,
+    this.avatarPath,
     this.isRead = false,
     this.onTap,
   });
@@ -17,11 +18,19 @@ class NotificationItem extends StatelessWidget {
   final String post;
   final String description;
   final String time;
+  final String? avatarPath;
   final bool isRead;
   final VoidCallback? onTap;
 
+  ImageProvider? _avatarProvider() {
+    final path = avatarPath;
+    if (path == null || path.isEmpty) return null;
+    return path.startsWith('http') ? NetworkImage(path) : AssetImage(path);
+  }
+
   @override
   Widget build(BuildContext context) {
+    final avatarProvider = _avatarProvider();
     return InkWell(
       onTap: onTap,
       child: Container(
@@ -33,10 +42,14 @@ class NotificationItem extends StatelessWidget {
         ),
         padding: EdgeInsets.all(ScreenUtil().setSp(10)),
         decoration: BoxDecoration(
-          color: isRead ? Colors.white : FB_LIGHT_PRIMARY.withValues(alpha: 0.28),
+          color: isRead
+              ? Colors.white
+              : FB_LIGHT_PRIMARY.withValues(alpha: 0.28),
           borderRadius: BorderRadius.circular(ScreenUtil().setSp(10)),
           border: Border.all(
-            color: isRead ? Colors.grey.shade200 : FB_PRIMARY.withValues(alpha: 0.35),
+            color: isRead
+                ? Colors.grey.shade200
+                : FB_PRIMARY.withValues(alpha: 0.35),
           ),
         ),
         child: Row(
@@ -45,7 +58,21 @@ class NotificationItem extends StatelessWidget {
             CircleAvatar(
               radius: ScreenUtil().setSp(22),
               backgroundColor: FB_LIGHT_PRIMARY,
-              child: Icon(Icons.person, color: FB_DARK_PRIMARY),
+              child: avatarProvider == null
+                  ? Icon(Icons.person, color: FB_DARK_PRIMARY)
+                  : ClipOval(
+                      child: Image(
+                        image: avatarProvider,
+                        width: ScreenUtil().setWidth(44),
+                        height: ScreenUtil().setWidth(44),
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, _, _) => Icon(
+                          Icons.person,
+                          color: FB_DARK_PRIMARY,
+                          size: ScreenUtil().setSp(26),
+                        ),
+                      ),
+                    ),
             ),
             SizedBox(width: ScreenUtil().setWidth(10)),
             Expanded(

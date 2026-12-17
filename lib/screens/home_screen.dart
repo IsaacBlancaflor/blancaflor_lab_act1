@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import '../screens/newsfeed_screen.dart';
+import '../screens/profile_screen.dart';
 import 'notification_screen.dart';
 import '../widgets/custom_text.dart';
 
@@ -45,8 +46,14 @@ class _HomeScreenState extends State<HomeScreen> {
         children: const <Widget>[
           NewsFeedScreen(),
           NotificationScreen(),
-          Center(child: CustomText(text: 'Friends', fontSize: 18, color: FB_DARK_PRIMARY)),
-          Center(child: CustomText(text: 'Profile', fontSize: 18, color: FB_DARK_PRIMARY)),
+          Center(
+            child: CustomText(
+              text: 'Friends',
+              fontSize: 18,
+              color: FB_DARK_PRIMARY,
+            ),
+          ),
+          ProfileScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
